@@ -1030,6 +1030,7 @@ footer a {
 
 .chip-two {
   top: 20%;
+  bottom: auto;
   right: -8%;
   animation-delay: 0.5s;
 }
@@ -1662,5 +1663,61 @@ footer a {
   .floating-chip {
     font-size: 10px;
     padding: 8px 10px;
+  }
+}
+
+/* DevOps technologies float above the portrait without covering the face. */
+.devops-chips {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.devops-chips .floating-chip {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+
+.chip-docker {
+  animation-delay: 0.25s;
+}
+
+.chip-cicd {
+  animation-delay: 0.75s;
+}
+
+.chip-kubernetes {
+  animation-delay: 1.25s;
+}
+
+@media (max-width: 1000px) {
+  .devops-chips {
+    gap: 6px;
+  }
+
+  .devops-chips .floating-chip {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .devops-chips {
+    gap: 5px;
+    bottom: 100%;
+  }
+
+  .devops-chips .floating-chip {
+    font-size: 9px;
+    padding: 6px 8px;
   }
 }
