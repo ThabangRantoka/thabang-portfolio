@@ -102,3 +102,112 @@ const toggle=document.querySelector('.menu-toggle');const links=document.querySe
     }
   });
 })();
+
+
+/* ---------- Certificate image gallery ---------- */
+(function () {
+  const dialog = document.getElementById('certificate-viewer');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+
+  const base = 'assets/certificates/';
+  const groups = {
+    google: [
+      ['Google AI Essentials', 'google-ai-essentials.webp'],
+      ['Introduction to AI', 'introduction-to-ai.webp'],
+      ['Maximize Productivity With AI Tools', 'maximize-productivity-with-ai-tools.webp'],
+      ['Discover the Art of Prompting', 'discover-the-art-of-prompting.webp'],
+      ['Use AI Responsibly', 'use-ai-responsibly.webp'],
+      ['Stay Ahead of the AI Curve', 'stay-ahead-of-the-ai-curve.webp']
+    ],
+    fnb: [['App Academy Certificate of Achievement', 'fnb-app-academy.webp']],
+    mayerfeld: [['Mayerfeld Practicum Program', 'mayerfeld-practicum.webp']]
+  };
+
+  const title = document.getElementById('certificate-viewer-title');
+  const note = document.getElementById('certificate-viewer-note');
+  const stage = document.getElementById('certificate-stage');
+  const image = document.getElementById('certificate-full-image');
+  const navigation = document.getElementById('certificate-navigation');
+  const count = document.getElementById('certificate-count');
+  const zoom = document.getElementById('certificate-zoom');
+  const verify = document.getElementById('certificate-verify');
+  const close = document.getElementById('certificate-close');
+
+  let group = '';
+  let index = 0;
+  let trigger = null;
+
+  function resetZoom() {
+    stage.classList.remove('is-zoomed');
+    zoom.textContent = 'Zoom in';
+    zoom.setAttribute('aria-pressed', 'false');
+    stage.scrollTop = stage.scrollLeft = 0;
+  }
+
+  function render() {
+    const items = groups[group];
+    const [name, file] = items[index];
+    resetZoom();
+    title.textContent = name;
+    note.textContent = group === 'fnb' ? 'Personal details and verification QR code redacted for privacy.' : '';
+    note.hidden = group !== 'fnb';
+    image.alt = name + ' certificate' + (group === 'fnb' ? ', personal details redacted' : '');
+    image.src = base + file;
+    navigation.hidden = items.length < 2;
+    count.textContent = (index + 1) + ' / ' + items.length;
+    verify.hidden = group !== 'mayerfeld';
+  }
+
+  function move(step) {
+    const length = groups[group].length;
+    index = (index + step + length) % length;
+    render();
+  }
+
+  document.querySelectorAll('.certificate-open').forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.certificate;
+      if (!groups[selected]) return;
+      group = selected;
+      index = 0;
+      trigger = button;
+      render();
+      dialog.showModal();
+      document.body.classList.add('certificate-viewer-open');
+      close.focus();
+    });
+  });
+
+  document.getElementById('certificate-previous').addEventListener('click', () => move(-1));
+  document.getElementById('certificate-next').addEventListener('click', () => move(1));
+  close.addEventListener('click', () => dialog.close());
+
+  zoom.addEventListener('click', () => {
+    const active = stage.classList.toggle('is-zoomed');
+    zoom.textContent = active ? 'Zoom out' : 'Zoom in';
+    zoom.setAttribute('aria-pressed', String(active));
+    if (!active) stage.scrollTop = stage.scrollLeft = 0;
+  });
+
+  dialog.addEventListener('keydown', event => {
+    if (!group || groups[group].length < 2 || stage.classList.contains('is-zoomed')) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('certificate-viewer-open');
+    resetZoom();
+    image.removeAttribute('src');
+    trigger?.focus();
+  });
+})();

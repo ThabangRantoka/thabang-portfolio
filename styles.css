@@ -1721,3 +1721,231 @@ footer a {
     padding: 6px 8px;
   }
 }
+
+
+/* Certificate gallery */
+.certificate-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.certificate-open {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: var(--text);
+  border: 0;
+  padding: 12px;
+  background: transparent;
+  border-radius: inherit;
+  cursor: zoom-in;
+}
+
+.certificate-open:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -3px;
+}
+
+.certificate-thumb {
+  width: 100%;
+  height: 185px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #e5e8ee;
+}
+
+.certificate-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.certificate-copy {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 10px 10px;
+}
+
+.certificate-title {
+  font: 700 19px/1.3 'Space Grotesk', sans-serif;
+}
+
+.certificate-meta {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.certificate-action {
+  margin-top: auto;
+  padding-top: 9px;
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.certificate-viewer {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #465373;
+  border-radius: 18px;
+  padding: 0;
+  margin: auto;
+  width: min(1080px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow: auto;
+  box-shadow: 0 26px 100px #0009;
+}
+
+.certificate-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.certificate-viewer::backdrop {
+  background: rgba(4, 8, 20, .88);
+  backdrop-filter: blur(5px);
+}
+
+body.certificate-viewer-open {
+  overflow: hidden;
+}
+
+.certificate-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.certificate-viewer-header h3 {
+  font: 700 clamp(17px, 2.5vw, 22px)/1.3 'Space Grotesk', sans-serif;
+  margin: 0;
+}
+
+.certificate-viewer-header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.certificate-stage {
+  min-height: 0;
+  margin: 0 12px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a1020;
+  border-radius: 10px;
+}
+
+.certificate-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  max-height: 68dvh;
+  object-fit: contain;
+}
+
+.certificate-stage.is-zoomed {
+  display: block;
+  max-height: 68vh;
+  max-height: 68dvh;
+}
+
+.certificate-stage.is-zoomed img {
+  max-width: none;
+  max-height: none;
+}
+
+.certificate-viewer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px 16px;
+}
+
+.certificate-viewer [hidden] {
+  display: none !important;
+}
+
+.certificate-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.certificate-control {
+  border: 1px solid #465373;
+  border-radius: 9px;
+  background: var(--panel2);
+  color: var(--text);
+  padding: 8px 12px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.certificate-control:hover,
+.certificate-control:focus-visible {
+  border-color: var(--mint);
+  color: var(--mint);
+  outline: none;
+}
+
+.certificate-close {
+  padding: 0;
+  flex: 0 0 40px;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.certificate-viewer-footer .cert-link {
+  margin: 0;
+  padding: 8px;
+}
+
+@media (max-width: 680px) {
+  .certificate-thumb {
+    height: clamp(160px, 53vw, 240px);
+  }
+
+  .certificate-viewer-header {
+    padding: 12px;
+  }
+
+  .certificate-viewer-footer {
+    padding: 12px;
+  }
+
+  .certificate-stage {
+    margin: 0 8px;
+  }
+
+  .certificate-stage img,
+  .certificate-stage.is-zoomed {
+    max-height: 60vh;
+    max-height: 60dvh;
+  }
+}
